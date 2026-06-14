@@ -127,25 +127,62 @@ input[type="text"], input[type="url"], input[type="date"], select, textarea {
 .deadline-past { color: #808080; text-decoration: line-through; }
 
 @media (max-width: 768px) {
-    body { margin: 8px; }
-    .form-container { width: 100%; }
+    body { 
+        margin: 8px; 
+        overflow-x: hidden;
+    }
     
-    .nav-bar a { display: block; margin-bottom: 5px; }
-    .nav-bar form { display: block; margin-top: 10px; }
+    .form-container { 
+        width: 100%; 
+        box-sizing: border-box;
+    }
     
-    .table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { min-width: 600px; }
+    .nav-bar a { 
+        display: inline-block; 
+        margin: 5px 10px; 
+        padding: 5px;
+    }
+    .nav-bar form { 
+        display: block; 
+        margin-top: 10px; 
+    }
+    .nav-sep { display: none; }
     
-    .form-container table td { display: block; width: 100%; }
-    .form-container table td:first-child { padding-bottom: 2px; }
+    .table-wrapper { 
+        overflow-x: auto; 
+        -webkit-overflow-scrolling: touch; 
+        width: 100%;
+    }
+    .table-wrapper table { 
+        min-width: 600px; 
+    }
     
-    .stats-outer td { display: block; width: 100%; }
+    .form-container table td { 
+        display: block; 
+        width: 100%; 
+        box-sizing: border-box;
+    }
+    .form-container table td:first-child { 
+        padding-bottom: 2px; 
+    }
+    
+    .stats-outer td { 
+        display: block; 
+        width: 100%; 
+        box-sizing: border-box;
+        padding-bottom: 20px;
+    }
+    
+    input, select, textarea, button, .btn {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
     
     button, input[type="submit"], input[type="button"], .btn {
-        padding: 8px 12px;
+        padding: 10px 15px;
     }
+    
     input[type="text"], input[type="url"], input[type="date"], input[type="password"], select, textarea {
         font-size: 16px;
     }
-    .nav-sep { display: none; }
 }
