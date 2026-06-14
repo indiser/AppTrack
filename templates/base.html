@@ -21,7 +21,8 @@
     <a href="{{ url_for('index') }}">HOME</a> <span class="nav-sep">::</span> 
     <a href="{{ url_for('deadlines') }}">DEADLINES</a> <span class="nav-sep">::</span> 
     <a href="{{ url_for('add') }}">ADD APP</a> <span class="nav-sep">::</span> 
-    <a href="{{ url_for('stats') }}">STATS</a>
+    <a href="{{ url_for('stats') }}">STATS</a> <span class="nav-sep">::</span> 
+    <a href="{{ url_for('export_csv') }}">EXPORT CSV</a>
     <br><br>
     <form action="{{ url_for('search') }}" method="GET" style="display:inline;" class="nav-search">
       SEARCH: <input type="text" name="q" size="20" placeholder="Keyword...">

@@ -1,6 +1,8 @@
 import os
+import csv
+import io
 from functools import wraps
-from flask import Flask, render_template, request, redirect, url_for, flash, session
+from flask import Flask, render_template, request, redirect, url_for, flash, session, Response
 from datetime import date, datetime
 import db
 from models import Application
@@ -152,6 +154,36 @@ def stats():
     stats_data = db.get_stats()
     return render_template('stats.html', stats=stats_data)
 
+
+@app.route('/export/csv')
+@login_required
+def export_csv():
+    apps = db.get_all_applications(sort_by_deadline=False)
+    
+    output = io.StringIO()
+    writer = csv.writer(output)
+    
+    # Header row
+    writer.writerow([
+        'id', 'title', 'org', 'type', 'platform', 'url',
+        'deadline', 'status', 'date_applied', 'contact_used', 'notes'
+    ])
+    
+    # Data rows
+    for a in apps:
+        writer.writerow([
+            a.id, a.title, a.org, a.type, a.platform, a.url,
+            a.deadline, a.status, a.date_applied, a.contact_used, a.notes
+        ])
+    
+    output.seek(0)
+    filename = f"applications_{date.today().strftime('%Y%m%d')}.csv"
+    
+    return Response(
+        output.getvalue(),
+        mimetype='text/csv',
+        headers={'Content-Disposition': f'attachment; filename={filename}'}
+    )
 
 if __name__ == '__main__':
     app.run(debug=True)
