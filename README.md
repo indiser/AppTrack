@@ -222,8 +222,8 @@ Tracker/
 ### 1. Clone and create a virtual environment
 
 ```bash
-git clone <your-repo-url>
-cd Tracker
+git clone https://github.com/indiser/AppTrack.git
+cd AppTrack
 
 python -m venv venv
 
