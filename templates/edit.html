@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>EDIT APPLICATION #{{ app.id }}</h1>
+
+<hr>
+
+<div class="form-container">
+  <form method="POST">
+    <table>
+      <tr>
+        <td width="30%"><label>TITLE:</label></td>
+        <td><input type="text" name="title" value="{{ app.title }}" required></td>
+      </tr>
+      <tr>
+        <td><label>ORGANISATION:</label></td>
+        <td><input type="text" name="org" value="{{ app.org }}" required></td>
+      </tr>
+      <tr>
+        <td><label>TYPE:</label></td>
+        <td>
+          <select name="type">
+            {% for t in ['job','internship','hackathon','competition','grant'] %}
+              <option value="{{ t }}" {% if t == app.type %}selected{% endif %}>{{ t|upper }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><label>STATUS:</label></td>
+        <td>
+          <select name="status">
+            {% for s in ['pending','applied','interview','offer','rejected'] %}
+              <option value="{{ s }}" {% if s == app.status %}selected{% endif %}>{{ s|upper }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><label>PLATFORM:</label></td>
+        <td><input type="text" name="platform" value="{{ app.platform }}"></td>
+      </tr>
+      <tr>
+        <td><label>URL:</label></td>
+        <td><input type="url" name="url" value="{{ app.url }}"></td>
+      </tr>
+      <tr>
+        <td><label>CONTACT USED:</label></td>
+        <td><input type="text" name="contact_used" value="{{ app.contact_used }}"></td>
+      </tr>
+      <tr id="deadline-field">
+        <td><label>DEADLINE:</label></td>
+        <td><input type="date" name="deadline" value="{{ app.deadline if app.deadline else '' }}"></td>
+      </tr>
+      <tr>
+        <td><label>NOTES:</label></td>
+        <td><textarea name="notes" rows="4">{{ app.notes }}</textarea></td>
+      </tr>
+      <tr>
+        <td colspan="2" style="text-align: center; padding-top: 20px;">
+          <input type="submit" value="UPDATE RECORD">
+          &nbsp;&nbsp;&nbsp;
+          <a href="{{ url_for('index') }}" class="btn">CANCEL</a>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+
+<script>
+  const typeSelect = document.querySelector('select[name="type"]');
+  const deadlineField = document.getElementById('deadline-field');
+
+  function toggleDeadline() {
+    if (typeSelect.value === 'job' || typeSelect.value === 'internship') {
+      deadlineField.style.display = 'none';
+    } else {
+      deadlineField.style.display = '';
+    }
+  }
+
+  typeSelect.addEventListener('change', toggleDeadline);
+  toggleDeadline();
+</script>
+
+<hr>
+{% endblock %}

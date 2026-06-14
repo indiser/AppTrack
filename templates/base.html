@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>App Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+  <link rel="manifest" href="/static/site.webmanifest">
+  <link rel="shortcut icon" href="/static/favicon.ico">
+</head>
+<body>
+  
+  <marquee scrollamount="5" style="color: #FFFF00; font-weight: bold; margin-bottom: 10px;">
+    *** APPLICATION TRACKER v1.0 *** NEVER MISS A DEADLINE ***
+  </marquee>
+
+  <div class="nav-bar">
+    <a href="{{ url_for('index') }}">HOME</a> <span class="nav-sep">::</span> 
+    <a href="{{ url_for('deadlines') }}">DEADLINES</a> <span class="nav-sep">::</span> 
+    <a href="{{ url_for('add') }}">ADD APP</a> <span class="nav-sep">::</span> 
+    <a href="{{ url_for('stats') }}">STATS</a>
+    <br><br>
+    <form action="{{ url_for('search') }}" method="GET" style="display:inline;" class="nav-search">
+      SEARCH: <input type="text" name="q" size="20" placeholder="Keyword...">
+      <input type="submit" value="GO">
+    </form>
+  </div>
+  
+  <hr>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message">
+          !!! {{ message }} !!!
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div style="margin: 0 auto; width: 90%;">
+    {% block content %}{% endblock %}
+  </div>
+
+  <hr>
+
+  <div class="footer">
+    <p>[VISITORS: <span style="color: #00FFFF;">000042</span>]</p>
+    <p><i>Best viewed in Netscape Navigator 4.0</i></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ title | default("ALL APPLICATIONS") }}</h1>
+
+{% if not apps %}
+  <p>NO APPLICATIONS FOUND.</p>
+{% else %}
+<div class="table-wrapper">
+<table border="1" cellpadding="5" cellspacing="0">
+  <tr>
+    <th>ID</th>
+    <th>TITLE</th>
+    <th>ORG</th>
+    <th>TYPE</th>
+    <th>PLATFORM</th>
+    <th>CONTACT</th>
+    <th>DEADLINE</th>
+    <th>STATUS</th>
+    <th>ACTIONS</th>
+  </tr>
+  {% for a in apps %}
+  {% set days = a.days_until_deadline %}
+  <tr>
+    <td>{{ a.id }}</td>
+    <td><strong>{{ a.title }}</strong></td>
+    <td>{{ a.org }}</td>
+    <td>[{{ a.type|upper }}]</td>
+    <td>
+      {% if a.url %}
+        <a href="{{ a.url }}" target="_blank">{{ a.platform }}</a>
+      {% else %}
+        {{ a.platform }}
+      {% endif %}
+    </td>
+    <td>{{ a.contact_used if a.contact_used else '---' }}</td>
+    <td>
+      {% if a.type in ['job', 'internship'] %}
+        ---
+      {% elif a.deadline %}
+        {% if days is not none and days < 0 %}
+          <span class="deadline-past">{{ a.deadline }}</span>
+        {% elif days is not none and days <= 3 %}
+          <span class="deadline-urgent">{{ a.deadline }} ({{ days }}d)</span>
+        {% elif days is not none and days <= 7 %}
+          <span class="deadline-soon">{{ a.deadline }} ({{ days }}d)</span>
+        {% else %}
+          {{ a.deadline }}
+        {% endif %}
+      {% else %}
+        ---
+      {% endif %}
+    </td>
+    <td>
+      <span class="status-{{ a.status }}">[{{ a.status|upper }}]</span>
+    </td>
+    <td>
+      <form method="GET" action="{{ url_for('edit', app_id=a.id) }}" style="display:inline;">
+        <input type="submit" value="EDIT">
+      </form>
+      
+      <form method="POST" action="{{ url_for('delete', app_id=a.id) }}" style="display:inline;" onsubmit="return confirm('DELETE THIS RECORD?');">
+        <input type="submit" value="DEL">
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endif %}
+{% endblock %}

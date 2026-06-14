@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>ADD NEW APPLICATION</h1>
+
+<hr>
+
+<div class="form-container">
+  <form method="POST">
+    <table>
+      <tr>
+        <td width="30%"><label>TITLE:</label></td>
+        <td><input type="text" name="title" required></td>
+      </tr>
+      <tr>
+        <td><label>ORGANISATION:</label></td>
+        <td><input type="text" name="org" required></td>
+      </tr>
+      <tr>
+        <td><label>TYPE:</label></td>
+        <td>
+          <select name="type">
+            {% for t in ['job','internship','hackathon','competition','grant'] %}
+              <option value="{{ t }}">{{ t|upper }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><label>STATUS:</label></td>
+        <td>
+          <select name="status">
+            {% for s in ['pending','applied','interview','offer','rejected'] %}
+              <option value="{{ s }}">{{ s|upper }}</option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><label>PLATFORM:</label></td>
+        <td><input type="text" name="platform"></td>
+      </tr>
+      <tr>
+        <td><label>URL:</label></td>
+        <td><input type="url" name="url"></td>
+      </tr>
+      <tr>
+        <td><label>CONTACT USED:</label></td>
+        <td><input type="text" name="contact_used" placeholder="e.g. college@uni.edu or +91 98765 43210"></td>
+      </tr>
+      <tr id="deadline-field">
+        <td><label>DEADLINE:</label></td>
+        <td><input type="date" name="deadline"></td>
+      </tr>
+      <tr>
+        <td><label>NOTES:</label></td>
+        <td><textarea name="notes" rows="4"></textarea></td>
+      </tr>
+      <tr>
+        <td colspan="2" style="text-align: center; padding-top: 20px;">
+          <input type="submit" value="SAVE RECORD">
+          &nbsp;&nbsp;&nbsp;
+          <a href="{{ url_for('index') }}" class="btn">CANCEL</a>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+
+<script>
+  const typeSelect = document.querySelector('select[name="type"]');
+  const deadlineField = document.getElementById('deadline-field');
+
+  function toggleDeadline() {
+    if (typeSelect.value === 'job' || typeSelect.value === 'internship') {
+      deadlineField.style.display = 'none';
+    } else {
+      deadlineField.style.display = '';
+    }
+  }
+
+  typeSelect.addEventListener('change', toggleDeadline);
+  toggleDeadline();
+</script>
+
+<hr>
+{% endblock %}

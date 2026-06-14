@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="text-align: center;">SYSTEM LOGIN</h1>
+
+<hr>
+
+<div class="form-container" style="width: 40%; margin-top: 50px; margin-bottom: 50px;">
+  <form method="POST" action="{{ url_for('login') }}">
+    <table align="center">
+      <tr>
+        <td style="text-align: center;"><label>AUTHORIZATION REQUIRED:</label></td>
+      </tr>
+      <tr>
+        <td>
+          <input type="password" name="password" required autofocus 
+            style="display: block; margin: 10px auto 0 auto; text-align: center; font-size: 1.2em; width: 60%;">
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; padding-top: 20px;">
+          <input type="submit" value="ENTER SYSTEM">
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+
+<hr>
+{% endblock %}

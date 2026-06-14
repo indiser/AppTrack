@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>SYSTEM STATISTICS</h1>
+
+<hr>
+
+<table class="stats-outer" border="0" style="width: 80%; margin: 0 auto; background-color: transparent;">
+  <tr>
+    <td valign="top" width="50%" style="border: none;">
+      <h2>TOTAL RECORDS</h2>
+      <p style="font-size: 3em; color: #00FFFF; margin-top: 0;">{{ stats.total }}</p>
+      
+      <h2>ACTIVE APPS</h2>
+      <p style="font-size: 3em; color: #00FF00; margin-top: 0;">{{ stats.active_count }}</p>
+      <p>(PENDING OR INTERVIEW)</p>
+    </td>
+    
+    <td valign="top" style="border: none;">
+      <h2>BY TYPE</h2>
+      <table border="1" cellpadding="5" cellspacing="0" width="100%">
+        {% for t, count in stats.by_type.items() %}
+        <tr>
+          <td>{{ t|upper }}</td>
+          <td align="right"><strong>{{ count }}</strong></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2">NO DATA</td></tr>
+        {% endfor %}
+      </table>
+
+      <br><br>
+
+      <h2>BY STATUS</h2>
+      <table border="1" cellpadding="5" cellspacing="0" width="100%">
+        {% for s, count in stats.by_status.items() %}
+        <tr>
+          <td><span class="status-{{ s }}">[{{ s|upper }}]</span></td>
+          <td align="right"><strong>{{ count }}</strong></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2">NO DATA</td></tr>
+        {% endfor %}
+      </table>
+    </td>
+  </tr>
+</table>
+
+<hr>
+{% endblock %}
