@@ -29,7 +29,7 @@
         <td><label>STATUS:</label></td>
         <td>
           <select name="status">
-            {% for s in ['pending','applied','interview','offer','rejected'] %}
+            {% for s in ['pending','applied','interview','offer','rejected','completed'] %}
               <option value="{{ s }}">{{ s|upper }}</option>
             {% endfor %}
           </select>
